@@ -1,0 +1,33 @@
+<div class="login-container">
+  <h2>Iniciar Sesión</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label>Correo Electrónico:</label>
+      <input type="email" formControlName="correo" placeholder="ejemplo@udv.edu.gt" />
+      <small
+        *ngIf="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched"
+        style="color: red"
+      >
+        El correo es obligatorio y debe tener un formato válido.
+      </small>
+    </div>
+
+    <div>
+      <label>Contraseña:</label>
+      <input type="password" formControlName="password" />
+      <small
+        *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        style="color: red"
+      >
+        La contraseña es obligatoria.
+      </small>
+    </div>
+
+    <div *ngIf="mensajeError" style="color: red; margin-top: 10px; font-weight: bold">
+      {{ mensajeError }}
+    </div>
+
+    <button type="submit" style="margin-top: 15px">Ingresar</button>
+  </form>
+</div>

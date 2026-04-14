@@ -1,0 +1,62 @@
+<div class="perfil-container" style="max-width: 500px; margin: 0 auto; padding: 20px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <h2>{{ tienePerfil ? 'Actualizar Mi Perfil' : 'Crear Mi Perfil' }}</h2>
+    <button (click)="cerrarSesion()" style="background-color: #ff4c4c; color: white">
+      Cerrar Sesión
+    </button>
+  </div>
+
+  <p>
+    Hola, <strong>{{ usuarioLogueado?.correo }}</strong>
+  </p>
+
+  <form [formGroup]="perfilForm" (ngSubmit)="onSubmit()">
+    <div style="margin-bottom: 10px">
+      <label>Nombre:</label>
+      <input type="text" formControlName="nombre" style="width: 100%; padding: 8px" />
+    </div>
+
+    <div style="margin-bottom: 10px">
+      <label>Apellido:</label>
+      <input type="text" formControlName="apellido" style="width: 100%; padding: 8px" />
+    </div>
+
+    <div style="margin-bottom: 10px">
+      <label>Edad (Númerica):</label>
+      <input type="number" formControlName="edad" style="width: 100%; padding: 8px" />
+    </div>
+
+    <div style="margin-bottom: 10px">
+      <label>Correo Electrónico:</label>
+      <input type="email" formControlName="correo" style="width: 100%; padding: 8px" />
+    </div>
+
+    <div style="margin-bottom: 10px">
+      <label>Teléfono (8 dígitos):</label>
+      <input type="text" formControlName="telefono" style="width: 100%; padding: 8px" />
+      <small
+        *ngIf="perfilForm.get('telefono')?.invalid && perfilForm.get('telefono')?.touched"
+        style="color: red"
+      >
+        El teléfono debe tener exactamente 8 dígitos.
+      </small>
+    </div>
+
+    <div *ngIf="mensaje" style="color: green; margin-bottom: 10px; font-weight: bold">
+      {{ mensaje }}
+    </div>
+
+    <button
+      type="submit"
+      style="
+        padding: 10px 20px;
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        cursor: pointer;
+      "
+    >
+      {{ tienePerfil ? 'Guardar Cambios' : 'Crear Perfil' }}
+    </button>
+  </form>
+</div>
